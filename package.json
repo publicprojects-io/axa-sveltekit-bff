@@ -1,0 +1,57 @@
+{
+  "name": "@axa/sveltekit-bff",
+  "version": "0.1.0",
+  "description": "Shared SvelteKit Backend-for-Frontend (BFF) security, OIDC PKCE, session, proxy, and auth-service helpers.",
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT OR Apache-2.0 OR BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only OR OGL-UK-3.0 OR CC-BY-SA-4.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./kit": {
+      "types": "./dist/kit/index.d.ts",
+      "import": "./dist/kit/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.check.json",
+    "test": "vitest run",
+    "format": "prettier --write src tests eslint.config.js",
+    "lint": "prettier --check src tests eslint.config.js && eslint --max-warnings 0 src tests",
+    "prepublishOnly": "pnpm run lint && pnpm run check && pnpm run build && pnpm run test"
+  },
+  "peerDependencies": {
+    "@sveltejs/kit": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@sveltejs/kit": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@sveltejs/kit": "^3.7.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
