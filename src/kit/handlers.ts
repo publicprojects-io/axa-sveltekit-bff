@@ -1,4 +1,4 @@
-// Thin SvelteKit factories built on top of `@axa/sveltekit-bff` core modules.
+// Thin SvelteKit factories built on top of `axa-sveltekit-bff` core modules.
 // Uses type-only imports from `@sveltejs/kit` and receives `redirect`/`error` from
 // the host app so `instanceof Redirect` / `HttpError` always match the host runtime.
 

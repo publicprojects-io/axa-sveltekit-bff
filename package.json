@@ -1,7 +1,26 @@
 {
-  "name": "@axa/sveltekit-bff",
+  "name": "axa-sveltekit-bff",
   "version": "0.1.0",
   "description": "Shared SvelteKit Backend-for-Frontend (BFF) security, OIDC PKCE, session, proxy, and auth-service helpers.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/publicprojects-io/axa-sveltekit-bff.git"
+  },
+  "homepage": "https://github.com/publicprojects-io/axa-sveltekit-bff#readme",
+  "bugs": {
+    "url": "https://github.com/publicprojects-io/axa-sveltekit-bff/issues"
+  },
+  "keywords": [
+    "sveltekit",
+    "bff",
+    "oidc",
+    "pkce",
+    "security",
+    "axa"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "packageManager": "pnpm@12.31.0",
   "engines": {
