@@ -1,0 +1,50 @@
+name: Publish
+
+# Publishes `axa-sveltekit-bff` to npm using npm Trusted Publishing (GitHub OIDC,
+# `id-token: write`) with SLSA provenance — no long-lived `NPM_TOKEN` secret required.
+#
+# Configure Trusted Publisher on npmjs.com for `axa-sveltekit-bff`:
+#   Provider:          GitHub Actions
+#   Organization/user: publicprojects-io
+#   Repository:        axa-sveltekit-bff
+#   Workflow filename: publish.yml
+#   Environment name:  (leave empty)
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Ensure npm supports OIDC trusted publishing (>= 11.5.1)
+        run: |
+          npm install --global npm@latest
+          npm --version
+      - name: Install pnpm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Verify, build and publish with provenance
+        run: npm publish --provenance --access public
